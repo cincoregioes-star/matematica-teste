@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Matemática Teste Grátis - Gabarito Max</title>
+<title>Matemática Grátis | MEGA ESTUDO</title>
 
 <style>
 :root{
@@ -17,7 +17,6 @@
   --text:#ffffff;
   --muted:#cfcfcf;
   --line:rgba(255,255,255,.08);
-  --lock:#6b7280;
 }
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
 body{
@@ -82,25 +81,6 @@ header p{
   color:#000;
   box-shadow:0 0 18px rgba(0,243,255,.35);
 }
-.btn-lock{
-  border-color:var(--lock);
-  color:#d1d5db;
-  background:rgba(255,255,255,.03);
-}
-.btn-lock:hover{
-  background:rgba(255,255,255,.08);
-  color:#fff;
-  box-shadow:none;
-}
-.btn-premium{
-  border-color:var(--yellow);
-  color:var(--yellow);
-}
-.btn-premium:hover:not(:disabled){
-  background:var(--yellow);
-  color:#000;
-  box-shadow:0 0 18px rgba(255,212,0,.35);
-}
 .btn-voltar{border-color:#666;color:#ddd}
 .btn-voltar:hover:not(:disabled){background:#333;color:#fff;box-shadow:none}
 .btn.correct{background:var(--green)!important;border-color:var(--green)!important;color:#000!important}
@@ -118,16 +98,11 @@ header p{
   padding:16px;
   text-align:left;
 }
-.card-area.locked{
-  background:linear-gradient(135deg,rgba(107,114,128,.10),rgba(55,65,81,.12));
-  border-color:rgba(107,114,128,.25);
-}
 .card-area h3{
   color:var(--blue);
   margin-bottom:8px;
   font-size:1.12rem;
 }
-.card-area.locked h3{color:#d1d5db}
 .card-area p{
   color:#ddd;
   font-size:.95rem;
@@ -194,25 +169,6 @@ header p{
   margin-bottom:10px;
 }
 .mini{color:var(--muted);font-size:.96rem;line-height:1.5}
-.lock-box{
-  max-width:780px;
-  margin:0 auto;
-  background:linear-gradient(135deg,rgba(255,212,0,.10),rgba(255,0,230,.10));
-  border:1px solid rgba(255,212,0,.25);
-  border-radius:20px;
-  padding:28px 18px;
-  box-shadow:0 0 20px rgba(255,212,0,.12);
-}
-.lock-box h2{
-  color:var(--yellow);
-  font-size:2rem;
-  margin-bottom:14px;
-}
-.lock-box p{
-  color:#f3f4f6;
-  line-height:1.6;
-  margin-bottom:12px;
-}
 @media(max-width:700px){
   .grid-areas{grid-template-columns:1fr}
   .box{padding:16px 12px}
@@ -278,8 +234,8 @@ header p{
 <body>
 
 <header>
-  <h1>MATEMÁTICA TESTE GRÁTIS</h1>
-  <p>TESTE: 2 MÓDULOS LIBERADOS • 10 QUESTÕES CADA • PREMIUM: 10 MÓDULOS E 200 QUESTÕES</p>
+  <h1>SIMULADO GRATUITO DE MATEMÁTICA</h1>
+  <p>2 MÓDULOS GRATUITOS • 10 QUESTÕES CADA • ACESSO LIVRE</p>
 </header>
 
 <div id="app"></div>
@@ -297,8 +253,6 @@ header p{
 </audio>
 
 <script>
-const PREMIUM_URL = "https://pay.kiwify.com.br/SKiUUvs";
-
 const app = document.getElementById("app");
 const audioBg = document.getElementById("audio-bg");
 const audioCorrect = document.getElementById("audio-correct");
@@ -363,16 +317,8 @@ function tocarErro(){
 }
 
 const areas = [
-  {nome:"Aritmética",descricao:"Módulo liberado no teste grátis.",liberada:true},
-  {nome:"Álgebra",descricao:"Módulo liberado no teste grátis.",liberada:true},
-  {nome:"Geometria Plana",descricao:"Disponível apenas na versão premium.",liberada:false},
-  {nome:"Geometria Espacial",descricao:"Disponível apenas na versão premium.",liberada:false},
-  {nome:"Funções",descricao:"Disponível apenas na versão premium.",liberada:false},
-  {nome:"Porcentagem e Razão",descricao:"Disponível apenas na versão premium.",liberada:false},
-  {nome:"Probabilidade",descricao:"Disponível apenas na versão premium.",liberada:false},
-  {nome:"Estatística",descricao:"Disponível apenas na versão premium.",liberada:false},
-  {nome:"Matemática Financeira",descricao:"Disponível apenas na versão premium.",liberada:false},
-  {nome:"ENEM Aplicado",descricao:"Disponível apenas na versão premium.",liberada:false}
+  {nome:"Aritmética",descricao:"10 questões gratuitas para praticar."},
+  {nome:"Álgebra",descricao:"10 questões gratuitas para praticar."}
 ];
 
 function criarObjetiva(area, numero, textoBase, pergunta, alternativas, correta){
@@ -426,47 +372,23 @@ const bancoQuestoes = {
   ])
 };
 
-function irParaPremium(){
-  if (!PREMIUM_URL || PREMIUM_URL.includes("COLE_AQUI")) {
-    alert("Link premium não configurado.");
-    return;
-  }
-  window.open(PREMIUM_URL,"_blank","noopener");
-}
-
 function mostrarMenu(){
   pararAudioFundo();
 
   app.innerHTML = `
     <div class="box">
       <h2 style="color:var(--blue);margin-bottom:8px;">Escolha um módulo de Matemática</h2>
-      <p class="mini">No teste grátis você libera <strong>2 módulos com 10 questões cada</strong>. Na versão premium você desbloqueia <strong>10 módulos e 200 questões</strong>.</p>
+      <p class="mini"><strong>Todos os módulos disponíveis nesta página são gratuitos:</strong> 2 módulos e 20 questões, sem pagamento ou checkout.</p>
 
       <div class="grid-areas">
         ${areas.map(area=>`
-          <div class="card-area ${area.liberada ? "" : "locked"}">
-            <h3>${area.liberada ? area.nome : "🔒 " + area.nome}</h3>
+          <div class="card-area">
+            <h3>${area.nome}</h3>
             <p>${area.descricao}</p>
-            <button class="btn ${area.liberada ? "" : "btn-lock"}" onclick="${area.liberada ? `iniciarArea('${area.nome.replace(/'/g,"\\'")}')` : `mostrarBloqueio()`}">
-              ${area.liberada ? "Entrar neste módulo" : "Desbloquear no premium"}
-            </button>
+            <button class="btn" onclick="iniciarArea('${area.nome.replace(/'/g,"\\'")}')">Entrar neste módulo</button>
           </div>
         `).join("")}
       </div>
-    </div>
-  `;
-}
-
-function mostrarBloqueio(){
-  pararAudioFundo();
-
-  app.innerHTML = `
-    <div class="lock-box">
-      <h2>🔒 MÓDULO PREMIUM</h2>
-      <p>Esse módulo está disponível apenas na versão completa do simulado de Matemática.</p>
-      <p>No premium você desbloqueia <strong>10 módulos</strong> e <strong>200 questões completas</strong>.</p>
-      <button class="btn btn-premium" onclick="irParaPremium()">LIBERAR ACESSO COMPLETO</button>
-      <button class="btn btn-voltar" onclick="mostrarMenu()">VOLTAR AO MENU</button>
     </div>
   `;
 }
@@ -561,12 +483,12 @@ function finalizarArea(){
   pararAudioFundo();
 
   const notaFinal = acertosObjetivas * 10;
-  const totalPossivel = 200;
-  let feedback = "Você concluiu uma amostra do Simulado Matemática ENEM. A versão premium possui 10 módulos e 200 questões.";
+  const totalPossivel = 100;
+  let feedback = "Você concluiu o simulado gratuito de Matemática. Todos os módulos e questões disponíveis nesta página podem ser acessados sem pagamento.";
 
-  if(notaFinal >= 80) feedback += " Ótimo resultado no teste grátis. Você já pode avançar para o premium.";
-  else if(notaFinal >= 50) feedback += " Bom começo. No premium você treina o restante dos módulos.";
-  else feedback += " Esse teste já mostrou onde melhorar. O premium ajuda a evoluir com treino completo.";
+  if(notaFinal >= 80) feedback += " Ótimo resultado!";
+  else if(notaFinal >= 50) feedback += " Bom trabalho; continue praticando.";
+  else feedback += " Continue praticando para evoluir.";
 
   app.innerHTML = `
     <div class="box">
@@ -575,7 +497,6 @@ function finalizarArea(){
       <div class="result-sub">Acertos: ${acertosObjetivas}/10</div>
       <p class="mini" style="margin-bottom:18px;">${feedback}</p>
 
-      <button class="btn btn-premium" onclick="irParaPremium()">DESBLOQUEAR VERSÃO COMPLETA</button>
       <button class="btn" onclick="iniciarArea('${areaAtual.replace(/'/g,"\\'")}')">Refazer este módulo</button>
       <button class="btn btn-voltar" onclick="mostrarMenu()">Voltar ao menu</button>
     </div>
@@ -597,7 +518,7 @@ function registrarRecompensaRadarCopa() {
     const recompensa = {
       tipo: "simulado_gratis",
       idSimulado: "matematica-teste-gratis",
-      origem: "Gabarito Max Matemática Teste Grátis",
+      origem: "MEGA ESTUDO Matemática Gratuita",
       figurinhas,
       acertos: acertosObjetivas,
       total: 10,
